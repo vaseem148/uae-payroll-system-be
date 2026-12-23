@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) FILTER (WHERE status = 'pending') AS \"pending!\",\n                  count(*) FILTER (WHERE status = 'approved' AND start_date <= $1 AND end_date >= $1) AS \"today!\"\n             FROM leave_requests",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "pending!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "today!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "041b0421de58ccdcef52f94f9ab7d6dc9e6a6942b1ac5cb0ab8e2705c1b7ab70"
+}

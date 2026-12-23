@@ -1,0 +1,66 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH pay AS (\n               SELECT f.run_id, p.employee_id,\n                      max(p.amount) FILTER (WHERE f.purpose = 'salary') AS amount,\n                      min(p.value_date) FILTER (WHERE p.paid) AS paid_on\n                 FROM wps_files f JOIN wps_payments p ON p.wps_file_id = f.id\n                WHERE f.current\n                GROUP BY f.run_id, p.employee_id)\n           SELECT r.id, r.period, max(pay.paid_on) AS value_date,\n                  coalesce(sum(pay.amount), 0) AS \"total!\",\n                  array_agg(coalesce(pay.amount, 0) ORDER BY pay.employee_id) AS \"amounts!: Vec<Decimal>\",\n                  array_agg(pay.paid_on ORDER BY pay.employee_id) AS \"dates!: Vec<Option<NaiveDate>>\"\n             FROM payroll_runs r JOIN pay ON pay.run_id = r.id\n            WHERE r.status IN ('paid', 'locked')\n            GROUP BY r.id, r.period ORDER BY r.period DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "period",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "period"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "value_date",
+        "type_info": "Date",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "total!",
+        "type_info": "Numeric",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "amounts!: Vec<Decimal>",
+        "type_info": "NumericArray",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "dates!: Vec<Option<NaiveDate>>",
+        "type_info": "DateArray",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "9e3c372d90e38a54f06466c5f69d1194f9efdf0b6795456f4a3a1bb742c6eb9e"
+}

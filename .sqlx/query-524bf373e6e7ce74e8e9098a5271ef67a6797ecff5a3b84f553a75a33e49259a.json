@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE corrections SET closed_by = $2, closed_at = now(), close_note = $3 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "524bf373e6e7ce74e8e9098a5271ef67a6797ecff5a3b84f553a75a33e49259a"
+}

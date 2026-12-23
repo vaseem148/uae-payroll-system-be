@@ -1,0 +1,44 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) AS \"files!\", count(*) FILTER (WHERE confirmation IS NULL) AS \"unconfirmed!\",\n                  count(*) FILTER (WHERE NOT valid) AS \"invalid!\", max(value_date) AS paid_on\n             FROM wps_files WHERE run_id = $1 AND current AND purpose = 'salary'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "files!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "unconfirmed!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "invalid!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "paid_on",
+        "type_info": "Date",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "f5415019c938a3e090fcd8822fd015473a805459cc4b57821409399a4601acf7"
+}

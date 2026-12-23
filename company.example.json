@@ -1,0 +1,23 @@
+{
+  "name": "Example Trading L.L.C.",
+  "name_ar": "شركة المثال للتجارة ش.ذ.م.م",
+  "trade_licence": "CN-0000000",
+  "address": "Business Bay, Dubai, United Arab Emirates",
+  "address_ar": "الخليج التجاري، دبي، الإمارات العربية المتحدة",
+  "branches": [
+    {
+      "code": "DXB",
+      "name": "Dubai",
+      "name_ar": "دبي",
+      "emirate": "Dubai",
+      "establishment_id": "0000000000001",
+      "bank_name": "Example Bank",
+      "bank_routing_code": "000000001",
+      "bank_iban": "AE070331234567890123456"
+    }
+  ],
+  "departments": [
+    { "code": "OPS", "name": "Operations", "name_ar": "العمليات", "cost_centre": "CC-100" },
+    { "code": "FIN", "name": "Finance", "name_ar": "المالية", "cost_centre": "CC-200" }
+  ]
+}

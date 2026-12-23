@@ -1,0 +1,33 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO employees (id, employee_no, name, name_ar, email, phone, nationality, uae_national, gender, birth_date, branch_id,\n                                department_id, manager_id, job_title, job_title_ar, person_id, labour_card_no, emirates_id, join_date,\n                                probation_end, pension_scheme)\n         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, ($19::date + interval '6 months' - interval '1 day')::date, $20)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Bool",
+        "Text",
+        "Date",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Date",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0b3f37f04731748684e3a78f39c813b0e1c1cb03a614129a0a5631b8a0a51c1f"
+}

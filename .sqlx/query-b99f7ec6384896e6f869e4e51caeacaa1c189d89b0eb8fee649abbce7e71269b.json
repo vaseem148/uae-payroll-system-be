@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT last_day FROM employees WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "last_day",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "last_day"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "b99f7ec6384896e6f869e4e51caeacaa1c189d89b0eb8fee649abbce7e71269b"
+}

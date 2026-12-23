@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE corrections c SET settled_run_id = $1\n          WHERE c.settled_run_id IS NULL AND c.closed_at IS NULL AND c.period < $2\n            AND c.changed_at <= (SELECT calculated_at FROM payroll_runs WHERE id = $1)\n            AND EXISTS (SELECT 1 FROM payslips p WHERE p.run_id = $1 AND p.employee_id = c.employee_id)\n            AND NOT EXISTS (SELECT 1 FROM payslip_lines l JOIN payslips p ON p.id = l.payslip_id\n                             WHERE p.run_id = $1 AND p.employee_id = c.employee_id AND l.carried > 0\n                               AND l.source_id LIKE to_char(c.period, 'YYYY-MM') || ':%')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a75c357edaeed92f4fc0023e3c556c9546f0a9cf041b184aa9ff9eb6277e743e"
+}

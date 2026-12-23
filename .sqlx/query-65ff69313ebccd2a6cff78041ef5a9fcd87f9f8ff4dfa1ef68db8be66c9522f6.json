@@ -1,0 +1,412 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT e.*, d.name AS dept, d.name_ar AS dept_ar, b.name AS branch, b.name_ar AS branch_ar,\n                  m.name AS \"manager?\", m.name_ar AS \"manager_ar?\", a.bank_name AS \"bank_name?\", a.iban AS \"iban?\", a.routing_code AS \"routing?\"\n             FROM employees e JOIN departments d ON d.id = e.department_id JOIN branches b ON b.id = e.branch_id\n             LEFT JOIN employees m ON m.id = e.manager_id LEFT JOIN bank_accounts a ON a.employee_id = e.id WHERE e.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "employee_no",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "employee_no"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "name_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "email",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "email"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "phone",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "phone"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "nationality",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "nationality"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "uae_national",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "uae_national"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "gender",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "gender"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "birth_date",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "birth_date"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "branch_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "branch_id"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "department_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "department_id"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "manager_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "manager_id"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "job_title",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "job_title"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "job_title_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "job_title_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "person_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "person_id"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "labour_card_no",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "labour_card_no"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "emirates_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "emirates_id"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "join_date",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "join_date"
+          }
+        }
+      },
+      {
+        "ordinal": 19,
+        "name": "probation_end",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "probation_end"
+          }
+        }
+      },
+      {
+        "ordinal": 20,
+        "name": "last_day",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "last_day"
+          }
+        }
+      },
+      {
+        "ordinal": 21,
+        "name": "exit_reason",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "exit_reason"
+          }
+        }
+      },
+      {
+        "ordinal": 22,
+        "name": "pension_scheme",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "pension_scheme"
+          }
+        }
+      },
+      {
+        "ordinal": 23,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 24,
+        "name": "dept",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "departments",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 25,
+        "name": "dept_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "departments",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 26,
+        "name": "branch",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "branches",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 27,
+        "name": "branch_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "branches",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 28,
+        "name": "manager?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 29,
+        "name": "manager_ar?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 30,
+        "name": "bank_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bank_accounts",
+            "name": "bank_name"
+          }
+        }
+      },
+      {
+        "ordinal": 31,
+        "name": "iban?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bank_accounts",
+            "name": "iban"
+          }
+        }
+      },
+      {
+        "ordinal": 32,
+        "name": "routing?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bank_accounts",
+            "name": "routing_code"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "65ff69313ebccd2a6cff78041ef5a9fcd87f9f8ff4dfa1ef68db8be66c9522f6"
+}

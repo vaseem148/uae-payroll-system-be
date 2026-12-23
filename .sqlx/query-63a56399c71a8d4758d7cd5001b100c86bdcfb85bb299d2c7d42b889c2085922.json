@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT principal, first_period FROM advances WHERE id = $1 AND employee_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "principal",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "advances",
+            "name": "principal"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "first_period",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "advances",
+            "name": "first_period"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "63a56399c71a8d4758d7cd5001b100c86bdcfb85bb299d2c7d42b889c2085922"
+}

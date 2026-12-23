@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM holidays WHERE day = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1e7b024e4c4a542c747fe00c1a7590d1062afce28d7180e232b4ed1cf5fae3bd"
+}

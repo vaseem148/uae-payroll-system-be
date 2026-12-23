@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE imports SET status = 'failed', problems = $2, finished_at = now() WHERE id = $1 AND status = 'queued'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "78ae04ae4dafa6e983c5385dfabf80bba7c2cd1e6dd5450a561ad8beadaafd0f"
+}

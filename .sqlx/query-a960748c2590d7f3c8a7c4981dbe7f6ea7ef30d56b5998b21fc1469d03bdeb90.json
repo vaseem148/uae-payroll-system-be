@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO pay_items (id, employee_id, category, label, label_ar, amount, start_period, recurring, import_id, created_by)\n                     VALUES ($1, $2, $3, $4, $5, $6, $7, false, $8, $9)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Numeric",
+        "Date",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a960748c2590d7f3c8a7c4981dbe7f6ea7ef30d56b5998b21fc1469d03bdeb90"
+}

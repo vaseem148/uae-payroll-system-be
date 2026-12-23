@@ -1,0 +1,74 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT a.id, a.employee_id, a.granted_on, a.instalment,\n                      a.principal - coalesce((SELECT sum(l.amount) FROM payslip_lines l\n                          JOIN payslips p ON p.id = l.payslip_id JOIN payroll_runs r ON r.id = p.run_id\n                         WHERE l.source_id = a.id::text AND r.period < $2), 0) AS \"outstanding!\"\n                 FROM advances a JOIN employees e ON e.id = a.employee_id\n                WHERE a.employee_id = ANY($1) AND (a.first_period <= $2 OR coalesce($4, e.last_day) <= $3)\n                ORDER BY a.employee_id, a.granted_on, a.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "advances",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "employee_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "advances",
+            "name": "employee_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "granted_on",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "advances",
+            "name": "granted_on"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "instalment",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "advances",
+            "name": "instalment"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "outstanding!",
+        "type_info": "Numeric",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Date",
+        "Date",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "0a4bc6519a11bd3164c675804fcac5ed723b09416fb5068f1ef745015d854518"
+}

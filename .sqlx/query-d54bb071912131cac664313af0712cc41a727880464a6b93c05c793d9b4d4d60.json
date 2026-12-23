@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT max(r.period) FROM payslip_lines l JOIN payslips p ON p.id = l.payslip_id JOIN payroll_runs r ON r.id = p.run_id\n          WHERE l.source_id = $1 AND r.status IN ('approved', 'paid', 'locked')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "max",
+        "type_info": "Date",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "d54bb071912131cac664313af0712cc41a727880464a6b93c05c793d9b4d4d60"
+}

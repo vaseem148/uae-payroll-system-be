@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE run_issues SET acknowledged_at = $2 WHERE run_id = $1 AND acknowledged_at IS NOT NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f0a5af04fd4aacf71657c6e720438453b22e3de34403d0607a3334f0b686c81a"
+}

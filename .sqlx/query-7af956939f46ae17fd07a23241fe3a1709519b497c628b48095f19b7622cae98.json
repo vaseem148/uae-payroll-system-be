@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO demo_state (id, story_day, open_month) VALUES (1, $1, $2)\n         ON CONFLICT (id) DO UPDATE SET story_day = $1, open_month = $2, started_at = now(), finished_at = NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Date",
+        "Date"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7af956939f46ae17fd07a23241fe3a1709519b497c628b48095f19b7622cae98"
+}

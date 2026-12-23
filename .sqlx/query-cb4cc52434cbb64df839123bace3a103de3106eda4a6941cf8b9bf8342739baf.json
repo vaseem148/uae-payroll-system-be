@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT d.name, d.name_ar, count(e.id) AS \"n!\" FROM departments d LEFT JOIN employees e ON e.department_id = d.id\n              AND e.join_date <= $1 AND (e.last_day IS NULL OR e.last_day >= $1) GROUP BY d.id ORDER BY count(e.id) DESC, d.name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "departments",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "departments",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "n!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "cb4cc52434cbb64df839123bace3a103de3106eda4a6941cf8b9bf8342739baf"
+}

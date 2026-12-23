@@ -1,0 +1,37 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH days AS (SELECT l.employee_id, d::date AS day\n                           FROM leave_requests l, generate_series(l.start_date, least(l.end_date, $2), interval '1 day') d\n                          WHERE l.employee_id = ANY($1) AND l.kind = 'maternity' AND l.status = 'approved' AND l.start_date <= $2)\n           SELECT employee_id AS \"employee_id!\", count(*)::int AS \"days!\"\n             FROM (SELECT employee_id, count(*) OVER (PARTITION BY employee_id ORDER BY day\n                              RANGE BETWEEN interval '180 days' PRECEDING AND CURRENT ROW) AS nth FROM days) x\n            WHERE nth > $3 GROUP BY employee_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "employee_id!",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "leave_requests",
+            "name": "employee_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "days!",
+        "type_info": "Int4",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Date",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "63b2d2abcd930f2559d3756511daea446ebf794fca1e41b687b1114c4eea8300"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE wps_files SET current = false WHERE run_id = $1 AND current",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cab8317280e8784cfa516de4768ec70f37422d80cbdf580c1f16cf420743658f"
+}

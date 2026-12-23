@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO payslip_lines (payslip_id, seq, code, section, label, amount, carried, source_id)\n         SELECT $1, s, c, sec, lab, a, car, NULLIF(src, '')\n           FROM UNNEST($2::int[], $3::text[], $4::text[], $5::text[], $6::numeric[], $7::numeric[], $8::text[]) AS u(s, c, sec, lab, a, car, src)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4Array",
+        "TextArray",
+        "TextArray",
+        "TextArray",
+        "NumericArray",
+        "NumericArray",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c8596243ff3b7e00c4c727e4c8c56866015b27e56fa6a43b5646eed945ccdb0c"
+}

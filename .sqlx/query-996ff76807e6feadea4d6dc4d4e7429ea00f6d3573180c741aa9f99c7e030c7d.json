@@ -1,0 +1,179 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT p.id, p.employee_id, e.employee_no, e.name, e.name_ar, d.name AS dept, d.name_ar AS dept_ar, b.name AS branch,\n                  b.name_ar AS branch_ar, p.gross, p.deductions, p.net, prev.net AS \"previous_net?\",\n                  (SELECT count(*) FROM run_issues i WHERE i.run_id = p.run_id AND i.employee_id = p.employee_id) AS \"issues!\"\n             FROM payslips p JOIN payroll_runs r ON r.id = p.run_id JOIN employees e ON e.id = p.employee_id\n             JOIN departments d ON d.id = e.department_id JOIN branches b ON b.id = e.branch_id\n             LEFT JOIN payroll_runs pr ON pr.period = (r.period - interval '1 month')::date\n             LEFT JOIN payslips prev ON prev.run_id = pr.id AND prev.employee_id = p.employee_id\n            WHERE p.run_id = $1 ORDER BY e.employee_no",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "payslips",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "employee_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "payslips",
+            "name": "employee_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "employee_no",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "employee_no"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "name_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "dept",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "departments",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "dept_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "departments",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "branch",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "branches",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "branch_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "branches",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "gross",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "payslips",
+            "name": "gross"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "deductions",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "payslips",
+            "name": "deductions"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "net",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "payslips",
+            "name": "net"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "previous_net?",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "payslips",
+            "name": "net"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "issues!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "996ff76807e6feadea4d6dc4d4e7429ea00f6d3573180c741aa9f99c7e030c7d"
+}

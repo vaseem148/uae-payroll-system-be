@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE employees SET last_day = $2, exit_reason = 'Resignation' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1c13e1189687534a9ba29d666fb80d1f5d3d44ff78ae302528f381237c8c1869"
+}

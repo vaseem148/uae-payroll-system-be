@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE payroll_runs SET status = 'in_review', submitted_by = $2, submitted_at = now(), returned_note = '', version = version + 1 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "76d60a2bcfe83cb4d9c5fbf7d26ac4c029f99e60711cfd883a2485e62286de72"
+}

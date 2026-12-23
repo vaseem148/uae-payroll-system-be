@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT quote_ident(tablename) AS \"t!\" FROM pg_tables WHERE schemaname = current_schema() AND tablename <> '_sqlx_migrations'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "t!",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ddfe080ff4854cb540196f7c536c2a43958d6060105ef7ea3df6309888d6e3db"
+}

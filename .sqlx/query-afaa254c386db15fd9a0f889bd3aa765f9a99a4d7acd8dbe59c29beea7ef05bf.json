@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT b.name, b.name_ar, count(e.id) AS \"n!\" FROM branches b LEFT JOIN employees e ON e.branch_id = b.id\n              AND e.join_date <= $1 AND (e.last_day IS NULL OR e.last_day >= $1) GROUP BY b.id ORDER BY b.code",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "branches",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "branches",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "n!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "afaa254c386db15fd9a0f889bd3aa765f9a99a4d7acd8dbe59c29beea7ef05bf"
+}

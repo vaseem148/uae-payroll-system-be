@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE leave_requests SET status = 'cancelled', decision_note = $2 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "067a4cccefb3938dd015781d677e9ac5c1f525a8adac81266f6e9565fdc031be"
+}

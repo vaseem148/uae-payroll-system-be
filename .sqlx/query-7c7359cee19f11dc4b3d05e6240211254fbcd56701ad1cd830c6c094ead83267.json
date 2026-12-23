@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE payroll_runs SET stale = true WHERE status IN ('calculated', 'in_review')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "7c7359cee19f11dc4b3d05e6240211254fbcd56701ad1cd830c6c094ead83267"
+}

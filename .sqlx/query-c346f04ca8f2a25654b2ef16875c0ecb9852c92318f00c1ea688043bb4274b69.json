@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT employee_id, iban, routing_code FROM bank_accounts WHERE employee_id = ANY($1)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "employee_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "bank_accounts",
+            "name": "employee_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "iban",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bank_accounts",
+            "name": "iban"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "routing_code",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bank_accounts",
+            "name": "routing_code"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "c346f04ca8f2a25654b2ef16875c0ecb9852c92318f00c1ea688043bb4274b69"
+}

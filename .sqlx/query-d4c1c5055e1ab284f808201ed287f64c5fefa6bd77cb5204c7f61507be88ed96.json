@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT code || ': ' || (message->>'en') AS \"m!\" FROM run_issues WHERE run_id = $1 AND severity = 'error'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "m!",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "d4c1c5055e1ab284f808201ed287f64c5fefa6bd77cb5204c7f61507be88ed96"
+}

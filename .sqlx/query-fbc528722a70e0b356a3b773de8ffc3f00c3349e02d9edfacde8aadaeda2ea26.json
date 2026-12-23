@@ -1,0 +1,55 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT l.source_id AS \"source_id!\", l.section, l.amount FROM payslip_lines l\n             JOIN payslips p ON p.id = l.payslip_id JOIN payroll_runs r ON r.id = p.run_id\n            WHERE p.employee_id = $1 AND r.period > $2 AND r.period < $3 AND l.source_id LIKE $4",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "source_id!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "payslip_lines",
+            "name": "source_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "section",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "payslip_lines",
+            "name": "section"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "amount",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "payslip_lines",
+            "name": "amount"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date",
+        "Date",
+        "Text"
+      ]
+    },
+    "nullable": [
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "fbc528722a70e0b356a3b773de8ffc3f00c3349e02d9edfacde8aadaeda2ea26"
+}

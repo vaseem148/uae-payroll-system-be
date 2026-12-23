@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT period FROM payroll_runs WHERE status IN ('draft', 'calculated', 'in_review') ORDER BY period FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "period",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "period"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "cb5d9dd4a32cc8eaf5da3046a1aca232264c19ad6b6b7bf0cd6c3e52e4facb3d"
+}

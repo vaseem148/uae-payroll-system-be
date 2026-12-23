@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT coalesce(sum(days), 0)::int AS \"n!\" FROM leave_requests\n                    WHERE employee_id = $1 AND kind = 'maternity' AND status IN ('pending', 'approved')\n                      AND end_date >= $2::date - 180 AND start_date <= $3::date + 180",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "n!",
+        "type_info": "Int4",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date",
+        "Date"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "4bfe65a3e1227366724070055caed55a0fb19735411c579549a82c4a6a9ffe44"
+}

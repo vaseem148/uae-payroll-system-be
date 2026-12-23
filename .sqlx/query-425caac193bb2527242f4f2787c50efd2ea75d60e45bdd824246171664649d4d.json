@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM payslips WHERE run_id = $1 AND NOT (employee_id = ANY($2))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "425caac193bb2527242f4f2787c50efd2ea75d60e45bdd824246171664649d4d"
+}

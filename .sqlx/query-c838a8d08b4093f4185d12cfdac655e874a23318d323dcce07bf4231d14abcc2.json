@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT rest_days FROM contracts WHERE employee_id = $1 AND effective_from <= $2 ORDER BY effective_from DESC LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "rest_days",
+        "type_info": "Int2Array",
+        "origin": {
+          "Table": {
+            "table": "contracts",
+            "name": "rest_days"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "c838a8d08b4093f4185d12cfdac655e874a23318d323dcce07bf4231d14abcc2"
+}

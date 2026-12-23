@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO leave_requests (id, employee_id, kind, start_date, end_date, days, status, reason, decided_by, decided_at,\n                                         decision_note, created_at)\n             SELECT id, employee_id, 'annual', start_date, end_date, days, 'approved', 'Annual leave',\n                    CASE WHEN start_date < $9 THEN NULL ELSE $6::uuid END, decided_at,\n                    CASE WHEN start_date < $9 THEN 'From the leave records kept before Ratib.' ELSE '' END, created_at\n               FROM unnest($1::uuid[], $2::uuid[], $3::date[], $4::date[], $5::int[], $7::timestamptz[], $8::timestamptz[])\n                    AS t (id, employee_id, start_date, end_date, days, decided_at, created_at)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "UuidArray",
+        "DateArray",
+        "DateArray",
+        "Int4Array",
+        "Uuid",
+        "TimestamptzArray",
+        "TimestamptzArray",
+        "Date"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "604409ddd52696e56b46e27006c6f7e158e0b3f49dd912e055757a88e603139b"
+}

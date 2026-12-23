@@ -1,0 +1,77 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT category, label, amount, start_period, recurring FROM pay_items WHERE id = $1 AND employee_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "category",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "pay_items",
+            "name": "category"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "label",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "pay_items",
+            "name": "label"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "amount",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "pay_items",
+            "name": "amount"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "start_period",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "pay_items",
+            "name": "start_period"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "recurring",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "pay_items",
+            "name": "recurring"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "7522fc89a1563bce8f04e8e2d9152a208bb7401d60ec8dd5f6444000e378133c"
+}

@@ -1,0 +1,38 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT l.employee_id, sum(greatest(least(l.end_date, $3::date - 1) - greatest(l.start_date, w.since) + 1, 0))::int AS \"days!\"\n             FROM unnest($1::uuid[], $2::date[]) AS w (employee_id, since)\n             JOIN leave_requests l ON l.employee_id = w.employee_id AND l.kind = $4 AND l.status = 'approved'\n                                  AND l.start_date < $3 AND l.end_date >= w.since\n            GROUP BY l.employee_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "employee_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "leave_requests",
+            "name": "employee_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "days!",
+        "type_info": "Int4",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "DateArray",
+        "Date",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "9790b59728882a991fc53c7e0d993fab59d30c52975a90e87340713566098da9"
+}

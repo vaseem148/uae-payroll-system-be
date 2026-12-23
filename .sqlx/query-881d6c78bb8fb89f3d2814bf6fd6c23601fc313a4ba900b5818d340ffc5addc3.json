@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO corrections AS c (id, employee_id, period, reason, created_by) VALUES ($1, $2, $3, $4, $5)\n                     ON CONFLICT (employee_id, period) WHERE settled_run_id IS NULL AND closed_at IS NULL\n                     DO UPDATE SET changed_at = clock_timestamp(),\n                         reason = CASE WHEN position(excluded.reason IN c.reason) > 0 THEN c.reason\n                                       ELSE left(c.reason || '; ' || excluded.reason, 300) END",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Date",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "881d6c78bb8fb89f3d2814bf6fd6c23601fc313a4ba900b5818d340ffc5addc3"
+}

@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO company (name, name_ar, trade_licence, address, address_ar) VALUES ($1, $2, $3, $4, $5)\n         ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, name_ar = EXCLUDED.name_ar, trade_licence = EXCLUDED.trade_licence,\n                                        address = EXCLUDED.address, address_ar = EXCLUDED.address_ar",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "beb1af392e20d67977c9e6eeb4d15aaa8629f99fc8a8dac6043dcfdfcdc7c13d"
+}

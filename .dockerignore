@@ -1,0 +1,7 @@
+target
+.pgdata
+.git
+.github
+.env
+tests
+engine/tests

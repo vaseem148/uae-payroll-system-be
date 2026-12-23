@@ -1,0 +1,66 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT l.code, l.section, d.cost_centre, sum(l.amount) AS \"amount!\",\n                  CASE WHEN l.code = 'overpayment' THEN substring(l.source_id FROM '^\\d{4}-\\d{2}:(.+)$') END AS corrects\n             FROM payslip_lines l JOIN payslips p ON p.id = l.payslip_id JOIN employees e ON e.id = p.employee_id\n             JOIN departments d ON d.id = e.department_id\n            WHERE p.run_id = $1 AND l.code <> 'pension_government'\n            GROUP BY l.code, l.section, d.cost_centre, corrects",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "code",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "payslip_lines",
+            "name": "code"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "section",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "payslip_lines",
+            "name": "section"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "cost_centre",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "departments",
+            "name": "cost_centre"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "amount!",
+        "type_info": "Numeric",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "corrects",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "873f5455c440614e48a7e96e0a2c705ef10d493ecb7f2238fb2bdd2379941877"
+}

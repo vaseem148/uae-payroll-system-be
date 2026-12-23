@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH job AS (INSERT INTO jobs (id, kind, payload, created_by) VALUES ($1, $2, $3, $4) RETURNING id),\n              told AS (SELECT pg_notify($5, id::text) FROM job)\n         SELECT count(*) FROM told",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Jsonb",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "c096f8a43798077b8fcfdb194a8ab63d85f74dca07411ef880ab17033e376146"
+}

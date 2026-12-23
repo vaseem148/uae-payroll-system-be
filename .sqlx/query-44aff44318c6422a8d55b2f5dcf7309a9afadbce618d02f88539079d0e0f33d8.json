@@ -1,0 +1,124 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT e.id, e.employee_no, e.name, e.name_ar, d.name AS dept, d.name_ar AS dept_ar, e.join_date, e.uae_national,\n                  c.basic AS \"basic?\"\n             FROM employees e JOIN departments d ON d.id = e.department_id\n             LEFT JOIN LATERAL (SELECT basic FROM contracts k WHERE k.employee_id = e.id AND k.effective_from <= $1\n                                 ORDER BY k.effective_from DESC LIMIT 1) c ON true\n            WHERE e.join_date <= $1 AND (e.last_day IS NULL OR e.last_day > $1)\n            ORDER BY e.employee_no",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "employee_no",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "employee_no"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "name_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "dept",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "departments",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "dept_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "departments",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "join_date",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "join_date"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "uae_national",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "uae_national"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "basic?",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "contracts",
+            "name": "basic"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "44aff44318c6422a8d55b2f5dcf7309a9afadbce618d02f88539079d0e0f33d8"
+}

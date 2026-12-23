@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT fingerprint, acknowledged_by, acknowledged_at, ack_reason FROM run_issues WHERE run_id = $1 AND acknowledged_by IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "fingerprint",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "run_issues",
+            "name": "fingerprint"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "acknowledged_by",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "run_issues",
+            "name": "acknowledged_by"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "acknowledged_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "run_issues",
+            "name": "acknowledged_at"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "ack_reason",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "run_issues",
+            "name": "ack_reason"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "fc68af81533d93e671eca3ae8cfe13573c46bf8bee8c9fc0091795cb1e5ca57b"
+}

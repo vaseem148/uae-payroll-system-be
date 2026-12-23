@@ -1,0 +1,148 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, version, effective_from, effective_to, basic, housing, transport, other, rest_days, air_ticket_annual, note\n           FROM contracts WHERE employee_id = $1 ORDER BY version DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "contracts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "version",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "contracts",
+            "name": "version"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "effective_from",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "contracts",
+            "name": "effective_from"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "effective_to",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "contracts",
+            "name": "effective_to"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "basic",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "contracts",
+            "name": "basic"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "housing",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "contracts",
+            "name": "housing"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "transport",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "contracts",
+            "name": "transport"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "other",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "contracts",
+            "name": "other"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "rest_days",
+        "type_info": "Int2Array",
+        "origin": {
+          "Table": {
+            "table": "contracts",
+            "name": "rest_days"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "air_ticket_annual",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "contracts",
+            "name": "air_ticket_annual"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "contracts",
+            "name": "note"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "492a3aed3cef51a2fa43da87dcb05e2e4a8831ebf609036ffddeda4d85de8cc2"
+}

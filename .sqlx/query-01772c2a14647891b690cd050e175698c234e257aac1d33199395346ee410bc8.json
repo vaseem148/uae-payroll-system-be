@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT content, records FROM wps_files WHERE id = $1 AND current",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "content",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "content"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "records",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "records"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "01772c2a14647891b690cd050e175698c234e257aac1d33199395346ee410bc8"
+}

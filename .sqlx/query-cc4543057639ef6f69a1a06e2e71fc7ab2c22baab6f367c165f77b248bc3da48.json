@@ -1,0 +1,77 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT day, name, name_ar, hijri, confirmed FROM holidays WHERE day BETWEEN $1 AND $2 ORDER BY day",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "day",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "holidays",
+            "name": "day"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "holidays",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "name_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "holidays",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "hijri",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "holidays",
+            "name": "hijri"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "confirmed",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "holidays",
+            "name": "confirmed"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "cc4543057639ef6f69a1a06e2e71fc7ab2c22baab6f367c165f77b248bc3da48"
+}

@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT day, name, name_ar, hijri, confirmed FROM holidays WHERE day >= $1 ORDER BY day LIMIT 3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "day",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "holidays",
+            "name": "day"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "holidays",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "name_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "holidays",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "hijri",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "holidays",
+            "name": "hijri"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "confirmed",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "holidays",
+            "name": "confirmed"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "e4dc4a35f1e24b317395b6a438f35d1ada494e9e4406aba9b252cfe663930c21"
+}

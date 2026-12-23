@@ -1,0 +1,29 @@
+# Render Blueprint: free web service in Frankfurt. The database is external (Neon, free tier): paste its direct
+# address, the one without `-pooler` in the host.
+# A free service sleeps after 15 minutes without visitors; the demo story is checked again at every start, so a
+# visitor after a long sleep still finds the current month open.
+services:
+  - type: web
+    name: ratib-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: WEB_ORIGINS # the address of the web app, for example https://ratib.vercel.app
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO
+        value: "true"
+      - key: PROXY_HOPS # Render's proxy is the only way in
+        value: "1"
+      - key: DB_CONNECTIONS # 512 MB of memory and a tenth of a processor; at least 2 x WORKERS + 2
+        value: "5"
+      - key: WORKERS
+        value: "1"
+      - key: LOG_FORMAT
+        value: json

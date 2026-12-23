@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT coalesce(sum(hours), 0) AS \"h!\" FROM time_entries WHERE employee_id = $1 AND work_date = $2 AND kind <> 'unpaid_absence'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "h!",
+        "type_info": "Numeric",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "438e2a3313f4e73c224e5967070cc60323e82da0ed3478f99eb8f12721aa7ad7"
+}

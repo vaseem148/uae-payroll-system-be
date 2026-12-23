@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE rate_limits SET hits = hits - 1 WHERE key = $1 AND hits > 0",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1c3c053dfac495affc44e42abe721a460d8395b393f78f21bf935574ceada7bc"
+}

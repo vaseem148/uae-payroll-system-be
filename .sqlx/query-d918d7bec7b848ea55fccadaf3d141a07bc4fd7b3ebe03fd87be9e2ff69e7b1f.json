@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE imports SET status = 'applied', rows = $2, problems = '[]', finished_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d918d7bec7b848ea55fccadaf3d141a07bc4fd7b3ebe03fd87be9e2ff69e7b1f"
+}

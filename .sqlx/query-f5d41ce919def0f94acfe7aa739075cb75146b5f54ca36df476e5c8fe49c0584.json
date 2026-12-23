@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(DISTINCT p.employee_id) AS \"n!\" FROM wps_payments p JOIN wps_files f ON f.id = p.wps_file_id\n            WHERE f.run_id = $1 AND f.current AND NOT p.paid\n              AND NOT EXISTS (SELECT 1 FROM wps_payments q JOIN wps_files g ON g.id = q.wps_file_id\n                               WHERE g.run_id = $1 AND g.current AND q.employee_id = p.employee_id AND q.paid)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "n!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "f5d41ce919def0f94acfe7aa739075cb75146b5f54ca36df476e5c8fe49c0584"
+}

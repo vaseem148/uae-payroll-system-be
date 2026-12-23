@@ -1,0 +1,88 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, principal, instalment, first_period, granted_on, note FROM advances WHERE employee_id = $1 ORDER BY granted_on DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "advances",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "principal",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "advances",
+            "name": "principal"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "instalment",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "advances",
+            "name": "instalment"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "first_period",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "advances",
+            "name": "first_period"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "granted_on",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "advances",
+            "name": "granted_on"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "advances",
+            "name": "note"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "deabe4b0fba992f3a1f5aa86344bce0b753aefec9cf95c0ea7fb4b0763d1f3b8"
+}

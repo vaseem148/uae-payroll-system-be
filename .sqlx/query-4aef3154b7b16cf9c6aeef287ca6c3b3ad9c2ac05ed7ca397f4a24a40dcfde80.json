@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT net, headcount FROM payroll_runs WHERE period = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "net",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "net"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "headcount",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "headcount"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "4aef3154b7b16cf9c6aeef287ca6c3b3ad9c2ac05ed7ca397f4a24a40dcfde80"
+}

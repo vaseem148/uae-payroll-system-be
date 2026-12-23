@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO advances (id, employee_id, principal, instalment, first_period, granted_on, note, created_at)\n         VALUES ($1, $2, 6000, 2000, $3, $4, 'Family emergency', $5)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Date",
+        "Date",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f7d2941b54c313d496d6fc7b02f5cb82cbc1da96a1987d24eb52f0cb7df54a04"
+}

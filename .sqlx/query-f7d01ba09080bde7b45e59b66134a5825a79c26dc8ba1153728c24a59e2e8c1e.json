@@ -1,0 +1,288 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT r.created_at, r.calculated_at, r.submitted_at, r.approved_at, r.paid_at, r.locked_at, r.returned_note,\n                  r.calculated_by, r.submitted_by, r.unpaid_note,\n                  EXISTS (SELECT 1 FROM run_makers m WHERE m.period = r.period AND m.user_id = $2) AS \"maker!\",\n                  uc.name AS \"created_by?\", uc.name_ar AS \"created_by_ar?\", ul.name AS \"calc_by?\", ul.name_ar AS \"calc_by_ar?\",\n                  us.name AS \"sub_by?\", us.name_ar AS \"sub_by_ar?\", ua.name AS \"app_by?\", ua.name_ar AS \"app_by_ar?\",\n                  up.name AS \"paid_by?\", up.name_ar AS \"paid_by_ar?\", uk.name AS \"lock_by?\", uk.name_ar AS \"lock_by_ar?\"\n             FROM payroll_runs r\n             LEFT JOIN users uc ON uc.id = r.created_by LEFT JOIN users ul ON ul.id = r.calculated_by\n             LEFT JOIN users us ON us.id = r.submitted_by LEFT JOIN users ua ON ua.id = r.approved_by\n             LEFT JOIN users up ON up.id = r.paid_by LEFT JOIN users uk ON uk.id = r.locked_by\n            WHERE r.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "calculated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "calculated_at"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "submitted_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "submitted_at"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "approved_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "approved_at"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "paid_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "paid_at"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "locked_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "locked_at"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "returned_note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "returned_note"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "calculated_by",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "calculated_by"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "submitted_by",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "submitted_by"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "unpaid_note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "unpaid_note"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "maker!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 11,
+        "name": "created_by?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "created_by_ar?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "calc_by?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "calc_by_ar?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "sub_by?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "sub_by_ar?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "app_by?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "app_by_ar?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 19,
+        "name": "paid_by?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 20,
+        "name": "paid_by_ar?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 21,
+        "name": "lock_by?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 22,
+        "name": "lock_by_ar?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name_ar"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      null,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "f7d01ba09080bde7b45e59b66134a5825a79c26dc8ba1153728c24a59e2e8c1e"
+}

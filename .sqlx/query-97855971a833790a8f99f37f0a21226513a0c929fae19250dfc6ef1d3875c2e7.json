@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE run_issues SET acknowledged_by = $3, acknowledged_at = now(), ack_reason = $4 WHERE run_id = $1 AND id = ANY($2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "97855971a833790a8f99f37f0a21226513a0c929fae19250dfc6ef1d3875c2e7"
+}

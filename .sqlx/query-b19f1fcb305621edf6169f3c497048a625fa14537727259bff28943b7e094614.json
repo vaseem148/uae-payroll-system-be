@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO time_entries (id, employee_id, work_date, kind, hours, note, created_at)\n             VALUES ($1, $2, $3, 'public_holiday', 8, 'Chiller breakdown at Al Barsha tower (timesheet sent late)', $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Date",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b19f1fcb305621edf6169f3c497048a625fa14537727259bff28943b7e094614"
+}

@@ -1,0 +1,220 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.id, f.run_id, f.branch_id, b.name AS branch, b.name_ar AS branch_ar, b.establishment_id, f.file_name, f.purpose,\n                  f.total, f.records, f.valid, f.problems, f.created_at, f.confirmed_at, f.value_date, f.paid_count, f.rejected_count\n             FROM wps_files f JOIN branches b ON b.id = f.branch_id\n            WHERE f.run_id = $1 AND f.current ORDER BY f.purpose DESC, b.code, f.created_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "run_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "run_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "branch_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "branch_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "branch",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "branches",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "branch_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "branches",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "establishment_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "branches",
+            "name": "establishment_id"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "file_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "file_name"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "purpose",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "purpose"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "total",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "total"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "records",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "records"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "valid",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "valid"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "problems",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "problems"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "confirmed_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "confirmed_at"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "value_date",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "value_date"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "paid_count",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "paid_count"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "rejected_count",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "wps_files",
+            "name": "rejected_count"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "30ef41e0fda88ea37b9ba4fab5535629860cb13b863466cb7ff0a32db3177389"
+}

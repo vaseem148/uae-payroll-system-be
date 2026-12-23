@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT e.person_id FROM payslips p JOIN employees e ON e.id = p.employee_id\n                  WHERE p.run_id = $1 AND e.branch_id = $2 AND p.net > 0 ORDER BY e.employee_no OFFSET 4 LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "person_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "person_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "bec81c0ea0ec8c3fc690cb138f991ac3e3bd798ea281206399d368a60c3f6aab"
+}

@@ -1,0 +1,172 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT i.id, i.employee_id, e.employee_no AS \"employee_no?\", e.name AS \"name?\", e.name_ar AS \"name_ar?\", i.severity, i.code,\n                  i.message, i.reasons, i.acknowledged_at, i.ack_reason, u.name AS \"ack_by?\", u.name_ar AS \"ack_by_ar?\"\n             FROM run_issues i LEFT JOIN employees e ON e.id = i.employee_id LEFT JOIN users u ON u.id = i.acknowledged_by\n            WHERE i.run_id = $1\n            ORDER BY i.severity, i.code, e.employee_no NULLS FIRST",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "run_issues",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "employee_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "run_issues",
+            "name": "employee_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "employee_no?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "employee_no"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "name_ar?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "severity",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "run_issues",
+            "name": "severity"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "code",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "run_issues",
+            "name": "code"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "message",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "run_issues",
+            "name": "message"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "reasons",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "run_issues",
+            "name": "reasons"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "acknowledged_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "run_issues",
+            "name": "acknowledged_at"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "ack_reason",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "run_issues",
+            "name": "ack_reason"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "ack_by?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "ack_by_ar?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name_ar"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "820d13b7a44fa23d2ea903060492be8379038824c9c82c3de49bd0660dc27981"
+}

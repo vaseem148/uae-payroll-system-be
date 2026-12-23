@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO payroll_runs (id, period, status, created_by) VALUES ($1, $2, 'draft', $3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "eed218b81abfb3ae7d10834f3afc9a5be3b89d6727ba58f98edfdadb687a22ca"
+}

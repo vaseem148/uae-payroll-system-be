@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM pay_items WHERE employee_id = $1 AND start_period = $2 AND category = $3\n                                             AND label = $4 AND amount = $5 AND NOT recurring) AS \"e!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "e!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date",
+        "Text",
+        "Text",
+        "Numeric"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "84f61be0035b32cc2fac8ae9b652ac554eb9e71ad2e47f044254f23f4eb2728e"
+}

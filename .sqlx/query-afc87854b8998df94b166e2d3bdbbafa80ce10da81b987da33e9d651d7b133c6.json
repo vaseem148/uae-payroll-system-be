@@ -1,0 +1,216 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT e.id, e.employee_no, e.name, e.name_ar, e.job_title, e.job_title_ar, d.name AS dept, d.name_ar AS dept_ar,\n                  b.name AS branch, b.name_ar AS branch_ar, e.nationality, e.uae_national, e.join_date, e.last_day,\n                  coalesce(c.basic, 0) AS \"basic!\", coalesce(c.housing, 0) AS \"housing!\", coalesce(c.transport, 0) AS \"transport!\",\n                  coalesce(c.other, 0) AS \"other!\"\n             FROM employees e JOIN departments d ON d.id = e.department_id JOIN branches b ON b.id = e.branch_id\n             LEFT JOIN LATERAL (SELECT * FROM contracts k WHERE k.employee_id = e.id AND k.effective_from <= greatest($5, e.join_date)\n                                 ORDER BY k.effective_from DESC LIMIT 1) c ON true\n            WHERE ($1::text IS NULL OR e.name ILIKE $1 OR e.name_ar ILIKE $1 OR e.employee_no ILIKE $1 OR e.job_title ILIKE $1)\n              AND ($2::uuid IS NULL OR e.branch_id = $2) AND ($3::uuid IS NULL OR e.department_id = $3)\n              AND CASE $4 WHEN 'all' THEN true\n                          WHEN 'left' THEN e.last_day < $5\n                          WHEN 'leaving' THEN e.last_day >= $5\n                          ELSE e.last_day IS NULL OR e.last_day >= $5 END\n            ORDER BY e.employee_no",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "employee_no",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "employee_no"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "name_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "job_title",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "job_title"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "job_title_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "job_title_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "dept",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "departments",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "dept_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "departments",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "branch",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "branches",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "branch_ar",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "branches",
+            "name": "name_ar"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "nationality",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "nationality"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "uae_national",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "uae_national"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "join_date",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "join_date"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "last_day",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "last_day"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "basic!",
+        "type_info": "Numeric",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 15,
+        "name": "housing!",
+        "type_info": "Numeric",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 16,
+        "name": "transport!",
+        "type_info": "Numeric",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 17,
+        "name": "other!",
+        "type_info": "Numeric",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "afc87854b8998df94b166e2d3bdbbafa80ce10da81b987da33e9d651d7b133c6"
+}

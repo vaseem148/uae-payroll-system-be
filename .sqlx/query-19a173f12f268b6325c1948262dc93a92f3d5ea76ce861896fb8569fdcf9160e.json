@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO holidays (day, name, name_ar, hijri, confirmed) VALUES ($1, $2, $3, $4, $5)\n         ON CONFLICT (day) DO UPDATE SET name = EXCLUDED.name, name_ar = EXCLUDED.name_ar, hijri = EXCLUDED.hijri, confirmed = EXCLUDED.confirmed",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Date",
+        "Text",
+        "Text",
+        "Bool",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "19a173f12f268b6325c1948262dc93a92f3d5ea76ce861896fb8569fdcf9160e"
+}

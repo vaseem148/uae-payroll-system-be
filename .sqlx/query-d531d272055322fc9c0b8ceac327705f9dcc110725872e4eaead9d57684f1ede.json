@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT coalesce(max(substring(employee_no from 4)::int), 1000) + 1 AS \"n!\" FROM employees WHERE employee_no ~ '^QEF[0-9]+$'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "n!",
+        "type_info": "Int4",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "d531d272055322fc9c0b8ceac327705f9dcc110725872e4eaead9d57684f1ede"
+}

@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT coalesce(sum(days), 0)::int AS \"n!\" FROM leave_requests\n                    WHERE employee_id = $1 AND kind = 'study' AND status IN ('pending', 'approved') AND extract(year FROM start_date) = $2::int",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "n!",
+        "type_info": "Int4",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "8e2dac5a58a932dc91db7772fa4c5c791e162a5fdaafe7e51702cb0c5c2bf174"
+}

@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT max(end_date) FROM leave_requests WHERE employee_id = $1 AND kind = $2 AND status = 'approved' AND start_date BETWEEN $3 AND $4",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "max",
+        "type_info": "Date",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Date",
+        "Date"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "53fac8242878111906370c924d5cfaf5ec3f72aa7bb7754e1d4713c48e4226a5"
+}

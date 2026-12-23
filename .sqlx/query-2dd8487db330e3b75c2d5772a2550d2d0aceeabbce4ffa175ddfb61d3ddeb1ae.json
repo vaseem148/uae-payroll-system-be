@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT e.branch_id, e.person_id, b.iban AS \"iban?\", b.routing_code AS \"routing_code?\", s.document\n             FROM payslips s JOIN employees e ON e.id = s.employee_id LEFT JOIN bank_accounts b ON b.employee_id = e.id\n            WHERE s.run_id = $1\n              AND EXISTS (SELECT 1 FROM wps_payments p JOIN wps_files f ON f.id = p.wps_file_id\n                           WHERE f.run_id = $1 AND f.current AND p.employee_id = e.id AND NOT p.paid)\n              AND NOT EXISTS (SELECT 1 FROM wps_payments p JOIN wps_files f ON f.id = p.wps_file_id\n                               WHERE f.run_id = $1 AND f.current AND p.employee_id = e.id AND p.paid)\n            ORDER BY e.employee_no",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "branch_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "branch_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "person_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "employees",
+            "name": "person_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "iban?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bank_accounts",
+            "name": "iban"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "routing_code?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bank_accounts",
+            "name": "routing_code"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "document",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "payslips",
+            "name": "document"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "2dd8487db330e3b75c2d5772a2550d2d0aceeabbce4ffa175ddfb61d3ddeb1ae"
+}

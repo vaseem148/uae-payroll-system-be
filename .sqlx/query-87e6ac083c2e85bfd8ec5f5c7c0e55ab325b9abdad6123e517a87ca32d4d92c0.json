@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM payslips p JOIN payroll_runs r ON r.id = p.run_id\n                               WHERE p.id = $1 AND p.employee_id = $2 AND ($3 OR r.status IN ('approved', 'paid', 'locked'))) AS \"ok!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "ok!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "87e6ac083c2e85bfd8ec5f5c7c0e55ab325b9abdad6123e517a87ca32d4d92c0"
+}

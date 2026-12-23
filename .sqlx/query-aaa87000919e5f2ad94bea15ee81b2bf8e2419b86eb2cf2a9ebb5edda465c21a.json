@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM demo_state) AS \"demo!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "demo!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "aaa87000919e5f2ad94bea15ee81b2bf8e2419b86eb2cf2a9ebb5edda465c21a"
+}

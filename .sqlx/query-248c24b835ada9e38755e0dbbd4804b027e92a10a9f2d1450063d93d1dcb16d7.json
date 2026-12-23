@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE payroll_runs SET status = 'calculated', rule_set_id = $2, inputs_hash = $3, stale = false,\n                headcount = t.headcount, gross = t.gross, deductions = t.deductions, net = t.net, employer_cost = t.employer_cost,\n                calculated_by = $4, calculated_at = clock_timestamp(), calculations = calculations + 1, version = version + 1\n           FROM (SELECT count(*)::int AS headcount, coalesce(sum(gross), 0) AS gross, coalesce(sum(deductions), 0) AS deductions,\n                        coalesce(sum(net), 0) AS net, coalesce(sum(employer_cost), 0) AS employer_cost\n                   FROM payslips WHERE run_id = $1) t\n          WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "248c24b835ada9e38755e0dbbd4804b027e92a10a9f2d1450063d93d1dcb16d7"
+}

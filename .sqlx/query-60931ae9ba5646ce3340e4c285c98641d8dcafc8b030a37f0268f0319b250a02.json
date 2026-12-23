@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO contracts (id, employee_id, version, effective_from, effective_to, basic, housing, transport, other, rest_days,\n                                        air_ticket_annual, note, created_at)\n                 VALUES ($1, $2, 1, $3, $4, $5, $6, $7, $8, $9, $10, 'Contract as last renewed', $11)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Date",
+        "Date",
+        "Numeric",
+        "Numeric",
+        "Numeric",
+        "Numeric",
+        "Int2Array",
+        "Numeric",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "60931ae9ba5646ce3340e4c285c98641d8dcafc8b030a37f0268f0319b250a02"
+}

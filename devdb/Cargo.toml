@@ -1,0 +1,24 @@
+[package]
+name = "ratib-devdb"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.94"
+license = "MIT"
+description = "A local PostgreSQL for development and tests: downloaded once into .pgdata, nothing installed"
+publish = false
+
+[[bin]]
+name = "dev-db"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+postgresql_archive = { version = "0.22", default-features = false, features = ["theseus"] }
+postgresql_embedded = { version = "0.22", default-features = false, features = ["tls-rustls-ring", "theseus", "tokio"] }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "postgres"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[lints]
+workspace = true

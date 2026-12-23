@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO leave_requests (id, employee_id, kind, start_date, end_date, days, status, reason, created_at)\n                 VALUES ($1, $2, 'annual', $3, $4, $5, 'pending', $6, $7)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Date",
+        "Date",
+        "Int4",
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "15b90fd010d62dbc38c6436154e99816534050453375c997139a8b1493b6ecc1"
+}

@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT coalesce(min(period) FILTER (WHERE status <> 'locked'), (max(period) + interval '1 month')::date) FROM payroll_runs",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "coalesce",
+        "type_info": "Date",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "1bec7f06620afdbe4fb0b6923cb83f2f41770b9e0e08e572eb2dec689b88a84b"
+}

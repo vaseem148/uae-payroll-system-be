@@ -1,0 +1,100 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT p.id, r.period, r.status, p.gross, p.deductions, p.net, r.paid_on FROM payslips p JOIN payroll_runs r ON r.id = p.run_id\n          WHERE p.employee_id = $1 AND r.status IN ('approved', 'paid', 'locked') ORDER BY r.period DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "payslips",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "period",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "period"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "status",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "gross",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "payslips",
+            "name": "gross"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "deductions",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "payslips",
+            "name": "deductions"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "net",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "payslips",
+            "name": "net"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "paid_on",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "payroll_runs",
+            "name": "paid_on"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "93a5fdac0a8ba9ab6605434dafe3fbfb39ca0640a2a82ffa35f0a22bc3e6e1c1"
+}

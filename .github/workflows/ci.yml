@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      # The checked queries compile against the committed .sqlx data (SQLX_OFFLINE=true in .cargo/config.toml).
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      # Every API test has its own database, cloned from one demo template, and its own connections.
+      RUST_TEST_THREADS: "4"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.100"
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Lint
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - name: Lint what goes into the image
+        run: cargo clippy --locked --no-default-features --lib --bins -- -D warnings
+      - name: Engine tests (golden examples, properties)
+        run: cargo test --locked -p ratib-engine
+      - name: API tests (real PostgreSQL)
+        run: cargo test --locked -p ratib-api
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t ratib-api .
+      - name: Start it on an empty database, as on a server
+        run: |
+          docker network create ratib
+          docker run -d --name db --network ratib -e POSTGRES_PASSWORD=postgres postgres:16
+          until docker exec db pg_isready -U postgres -h 127.0.0.1; do sleep 1; done
+          docker run -d --name api --network ratib -p 4016:4016 \
+            -e DATABASE_URL=postgresql://postgres:postgres@db:5432/postgres \
+            -e JWT_SECRET=only-for-this-check-only-for-this-check \
+            -e WEB_ORIGINS=http://localhost:3016 -e DEMO=true ratib-api
+          for _ in $(seq 1 60); do
+            if curl -fsS http://localhost:4016/api/health | grep '"status":"ok"'; then exit 0; fi
+            sleep 2
+          done
+          docker logs api
+          exit 1

@@ -1,0 +1,36 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT ON (c.employee_id) c.employee_id, c.basic + c.housing + c.transport + c.other AS \"gross!\"\n             FROM contracts c JOIN employees e ON e.id = c.employee_id\n            WHERE c.employee_id = ANY($1) AND e.pension_scheme IS NOT NULL AND c.effective_from <= greatest(e.join_date, $2)\n            ORDER BY c.employee_id, c.effective_from DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "employee_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "contracts",
+            "name": "employee_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "gross!",
+        "type_info": "Numeric",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "788670a31fbbb3d09592cd5fd17b8b436f93141c0b764efc4b0c5532b6cd15c9"
+}

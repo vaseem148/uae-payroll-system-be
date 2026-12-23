@@ -1,0 +1,26 @@
+[package]
+name = "ratib-engine"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.94"
+license = "MIT"
+description = "Pure UAE payroll calculation: payslip lines with their explanation, leave, gratuity, WPS files"
+publish = false
+
+[features]
+# Schemas for the API description. The engine itself needs no web crate.
+openapi = ["dep:utoipa"]
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["serde", "std"] }
+rust_decimal = { version = "1.43", default-features = false, features = ["serde", "std"] }
+rust_decimal_macros = "1.40"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+utoipa = { version = "6", optional = true, default-features = false, features = ["chrono", "decimal", "macros"] }
+
+[dev-dependencies]
+proptest = "1"
+
+[lints]
+workspace = true

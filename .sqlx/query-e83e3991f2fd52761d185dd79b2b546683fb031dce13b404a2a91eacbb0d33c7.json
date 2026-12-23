@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT p.document FROM payslips p JOIN payroll_runs r ON r.id = p.run_id\n          WHERE p.employee_id = $1 AND r.period = $2 AND r.status = 'locked'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "document",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "payslips",
+            "name": "document"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "e83e3991f2fd52761d185dd79b2b546683fb031dce13b404a2a91eacbb0d33c7"
+}
