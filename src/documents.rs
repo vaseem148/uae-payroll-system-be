@@ -308,6 +308,7 @@ pub async fn letter_data(
     let (his_en, his_ar) = if p.female { ("Her", "راتبها") } else { ("His", "راتبه") };
     // Arabic verbs agree with the employee: "she works … and holds" or "he works … and holds".
     let (works_ar, holds_ar) = if p.female { ("تعمل", "وتشغل") } else { ("يعمل", "ويشغل") };
+    let employee_ar = if p.female { "الموظفة" } else { "الموظف" };
     let company_name = c.name.get(ar).to_owned();
     let employed = if ar {
         format!(
@@ -340,11 +341,12 @@ pub async fn letter_data(
                     format!("{his_en} current monthly salary is as follows:")
                 },
             ],
-            vec![pick(
-                ar,
-                "This certificate is issued at the employee's request, for whatever purpose it may serve, without any liability on the part of the company.",
-                "صدرت هذه الشهادة بناءً على طلب الموظف لتقديمها لمن يهمه الأمر، دون أدنى مسؤولية على الشركة.",
-            )],
+            vec![if ar {
+                format!("صدرت هذه الشهادة بناءً على طلب {employee_ar} لتقديمها لمن يهمه الأمر، دون أدنى مسؤولية على الشركة.")
+            } else {
+                "This certificate is issued at the employee's request, for whatever purpose it may serve, without any liability on the part of the company."
+                    .into()
+            }],
         ),
         _ => {
             let (bank, iban) = p.bank.clone().ok_or_else(|| AppError::conflict("no_bank", "There is no bank account on file."))?;
@@ -368,7 +370,11 @@ pub async fn letter_data(
                             his_en.to_lowercase()
                         )
                     },
-                    pick(ar, "This letter is issued at the employee's request.", "صدر هذا الخطاب بناءً على طلب الموظف."),
+                    if ar {
+                        format!("صدر هذا الخطاب بناءً على طلب {employee_ar}.")
+                    } else {
+                        "This letter is issued at the employee's request.".into()
+                    },
                 ],
             )
         }

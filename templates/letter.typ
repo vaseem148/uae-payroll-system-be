@@ -1,11 +1,11 @@
 // A letter on the company's paper: salary certificate or salary transfer letter. Texts come from data.json.
 #let d = json("data.json")
-#let ink = rgb("#14231f")
-#let teal = rgb("#0f5d4e")
-#let saffron = rgb("#b07a1f")
-#let muted = rgb("#5b6b66")
-#let line-col = rgb("#d9d3c7")
-#let sand = rgb("#f7f3ec")
+// The colours of the web app: violet ink on white and lilac copies.
+#let ink = rgb("#26123b")
+#let violet = rgb("#5a2187")
+#let muted = rgb("#6a5982")
+#let line-col = rgb("#e2d8ee")
+#let lilac = rgb("#f8f4fc")
 
 #set document(title: d.title, author: d.company.name)
 #set page(
@@ -22,14 +22,14 @@
 #grid(
   columns: (1fr, auto),
   [
-    #text(16pt, weight: "bold", fill: teal)[#d.company.name]
+    #text(16pt, weight: "bold", fill: violet)[#d.company.name]
     #v(-2mm)
     #text(8pt, fill: muted)[#d.company.address · #d.company.licence]
   ],
   align(end)[#text(8pt, fill: muted)[#d.reference_label] \ #text(9pt)[#d.reference] \ #text(9pt)[#d.date]],
 )
 #v(1mm)
-#line(length: 100%, stroke: 1pt + teal)
+#line(length: 100%, stroke: 1pt + violet)
 #v(8mm)
 
 #d.addressee
@@ -43,7 +43,7 @@
 ]
 
 #v(2mm)
-#block(fill: sand, inset: 10pt, radius: 4pt, width: 100%)[
+#block(fill: lilac, inset: 10pt, radius: 4pt, width: 100%)[
   #table(
     columns: (1fr, auto),
     stroke: (x, y) => (bottom: 0.4pt + line-col),
@@ -68,7 +68,7 @@
     #text(8pt, fill: muted)[#d.signatory_title]
   ],
   align(end)[
-    #box(stroke: 1pt + teal, inset: 8pt, radius: 50%)[#text(7pt, fill: teal, weight: "bold")[#d.stamp]]
+    #box(stroke: 1pt + violet, inset: 8pt, radius: 50%)[#text(7pt, fill: violet, weight: "bold")[#d.stamp]]
   ],
 )
 #v(1fr)

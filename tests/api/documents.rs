@@ -96,8 +96,10 @@ async fn identifiers_in_an_arabic_letter_read_left_to_right() {
     assert!(certificate.contains(&format!("\u{2066}{id}\u{2069}")), "{certificate}");
     // Priya is a woman: the Arabic verbs agree ("تعمل … وتشغل", not "يعمل … ويشغل").
     assert!(certificate.contains("تعمل لدى") && certificate.contains("وتشغل") && !certificate.contains("يعمل"), "{certificate}");
+    assert!(certificate.contains("طلب الموظفة "), "{certificate}");
     let transfer = letter_data(&mut conn, Kind::SalaryTransferLetter, employee, Lang::Ar, today, "RTB-TEST").await.unwrap().to_string();
     assert!(transfer.contains(&format!("\u{2066}{iban}\u{2069}")), "{transfer}");
+    assert!(transfer.contains("طلب الموظفة."), "{transfer}");
     // English needs no isolate.
     let english = letter_data(&mut conn, Kind::SalaryCertificate, employee, Lang::En, today, "RTB-TEST").await.unwrap().to_string();
     assert!(english.contains(&id) && !english.contains('\u{2066}'), "{english}");

@@ -1,11 +1,16 @@
 // A payslip. Every text comes from data.json, already in the language of the document; amounts are formatted.
 #let d = json("data.json")
-#let ink = rgb("#14231f")
-#let teal = rgb("#0f5d4e")
-#let saffron = rgb("#b07a1f")
-#let muted = rgb("#5b6b66")
-#let line-col = rgb("#d9d3c7")
-#let sand = rgb("#f7f3ec")
+// The colours of the web app: violet ink on white and lilac copies.
+#let ink = rgb("#26123b")
+#let violet = rgb("#5a2187")
+#let lining = rgb("#45156b")
+#let mauve = rgb("#6f3fa3")
+#let canary = rgb("#fff2b8")
+#let canary-line = rgb("#d9bd55")
+#let canary-ink = rgb("#674900")
+#let muted = rgb("#6a5982")
+#let line-col = rgb("#e2d8ee")
+#let lilac = rgb("#f8f4fc")
 
 #set document(title: d.title + " · " + d.period, author: d.company.name)
 #set page(
@@ -27,21 +32,21 @@
   columns: (1fr, auto),
   gutter: 8mm,
   [
-    #text(15pt, weight: "bold", fill: teal)[#d.company.name]
+    #text(15pt, weight: "bold", fill: violet)[#d.company.name]
     #v(-2mm)
     #small[#d.company.address · #d.company.licence]
   ],
   align(end)[
     #text(15pt, weight: "bold")[#d.title]
     #v(-2mm)
-    #text(10pt, fill: saffron, weight: "bold")[#d.period]
+    #text(10pt, fill: mauve, weight: "bold")[#d.period]
   ],
 )
 #v(2mm)
-#line(length: 100%, stroke: 1pt + teal)
+#line(length: 100%, stroke: 1pt + violet)
 #v(2mm)
 
-#block(fill: sand, inset: 8pt, radius: 4pt, width: 100%)[
+#block(fill: lilac, inset: 8pt, radius: 4pt, width: 100%)[
   #grid(
     columns: (1fr, 1fr, 1fr),
     row-gutter: 6pt,
@@ -53,7 +58,7 @@
 
 #let section(title, rows, total-label, total) = block(width: 100%, breakable: true)[
   // Sticky: the heading never stays alone at the foot of a page.
-  #block(sticky: true, below: 2mm, text(10pt, weight: "bold", fill: teal, title))
+  #block(sticky: true, below: 2mm, text(10pt, weight: "bold", fill: violet, title))
   #table(
     columns: (1fr, auto),
     stroke: (x, y) => (bottom: 0.4pt + line-col),
@@ -63,7 +68,7 @@
         [
           #r.label
           #if r.formula != "" [ \ #small[#r.formula] ]
-          #if r.rule != "" [ \ #small[#text(fill: saffron)[§] #r.rule] ]
+          #if r.rule != "" [ \ #small[#text(fill: mauve)[§] #r.rule] ]
           #if r.note != "" [ \ #small[#emph(r.note)] ]
         ],
         align(end)[#r.amount],
@@ -80,7 +85,7 @@
   v(2mm)
 }
 
-#block(fill: teal, inset: 10pt, radius: 4pt, width: 100%, breakable: false)[
+#block(fill: lining, inset: 10pt, radius: 4pt, width: 100%, breakable: false)[
   #set text(fill: white)
   #grid(
     columns: (1fr, auto),
@@ -96,8 +101,8 @@
 }
 
 #if d.carried.len() > 0 {
-  block(width: 100%, inset: 8pt, radius: 4pt, stroke: 0.6pt + saffron)[
-    #text(weight: "bold", fill: saffron)[#d.labels.carried]
+  block(width: 100%, inset: 8pt, radius: 4pt, fill: canary, stroke: 0.6pt + canary-line)[
+    #text(weight: "bold", fill: canary-ink)[#d.labels.carried]
     #for c in d.carried [ \ #c ]
   ]
   v(2mm)
